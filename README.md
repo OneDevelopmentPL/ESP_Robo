@@ -18,7 +18,7 @@ Przed rozpoczęciem przygotuj:
 
 - **ESP32** – mikrokontroler obsługujący Bluetooth Low Energy.
 - **SimpleBleSerial 2.x.x** – moja biblioteka dostępna w Arduino Library Registry. Jej składnia jest inspirowana bibliotekami szeregowymi, takimi jak `SoftwareSerial`.
-- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE. Pobierz ją z sekcji Releases tego repozytorium.
+- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE. Pobierz ją (app-debug.apk) z sekcji Releases tego repozytorium lub z folderu download/app-debug.apk.
 
 > **Uwaga:** nie wszystkie układy z rodziny ESP32 obsługują BLE. Przykładowo ESP32-S2 nie posiada Bluetooth.
 
