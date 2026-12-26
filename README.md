@@ -6,7 +6,7 @@ W tej części nauczymy się obsługiwać **Bluetooth Low Energy (BLE)** na mikr
 
 ---
 
-## Wszystkie pliki znajdziesz w repozytorium.
+## Wszystkie przykłady kodu przedstawione w tym poradniku znajdziesz w folderze examples/ tego repozytorium.
 ## Jeśli nie znajdziesz SimpleBleSerial w Arduino IDE pobierz plik ZIP w plikach tego repo.
 
 ---
