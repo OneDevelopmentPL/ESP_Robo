@@ -4,6 +4,7 @@ Repozytorium poświęcone projektowi ESP Robo, realizowanemu podczas drugiego p�
 
 W tej części nauczymy się obsługiwać **Bluetooth Low Energy (BLE)** na mikrokontrolerach ESP32. Wykorzystamy do tego bibliotekę `SimpleBleSerial`, która upraszcza komunikację bezprzewodową.
 
+## Kod znajdziesz w plikach repozytorium
 ---
 
 # 📦 Czego potrzebujemy?
@@ -255,3 +256,6 @@ Po opanowaniu podstaw przejdziemy do bardziej zaawansowanych możliwości biblio
 - Wykorzystania BLE do sterowania robotem ESP Robo.
 
 **Powodzenia! 🚀**
+
+---
+Licencja MIT, więcej informacji w pliku LICENSE
