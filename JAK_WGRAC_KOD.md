@@ -1,3 +1,4 @@
+[<- WRÓĆ DO GŁÓWNEGO README](README.md)
 # 🔌 Jak przygotować Arduino IDE i wgrać kod?
 
 Zanim zaczniemy programować ESP32, musimy dodać obsługę tych mikrokontrolerów do Arduino IDE.
