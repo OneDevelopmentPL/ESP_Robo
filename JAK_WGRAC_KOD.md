@@ -53,7 +53,7 @@ Kiedy płytka jest już skonfigurowana:
 <br><br>** !!! WAŻNE !!! **
 Jeśli podczas wgrywania pojawi się komunikat `Connecting...`, a połączenie nie zostanie nawiązane, spróbuj przytrzymać przycisk **BOOT** na płytce do momentu rozpoczęcia przesyłania.
 
-Po pojawieniu się komunikatu `Done uploading` program jest już wgrany na ESP32.
+Po pojawieniu się komunikatu `Hard resetting via RTS pin...` program jest już wgrany na ESP32.
 
 ## 5. Sprawdzanie działania programu
 
