@@ -255,6 +255,8 @@ Po opanowaniu podstaw przejdziemy do bardziej zaawansowanych możliwości biblio
 - Tworzenia własnych komunikatów i protokołów.
 - Wykorzystania BLE do sterowania robotem ESP Robo.
 
+(część dalsza będzie w folderze czescdalsza)
+
 **Powodzenia! 🚀**
 
 ---
