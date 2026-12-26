@@ -185,8 +185,8 @@ Wiadomość zostanie przesłana do podłączonego klienta BLE. Aby ją odebrać,
 
 Połączymy teraz wszystkie trzy funkcje w jednym programie.
 
-ESP32 będzie oczekiwać na wiadomość `A`. Po jej otrzymaniu wyświetli komunikat w Serial Monitorze i odeśle odpowiedź do aplikacji.
-
+ESP32 będzie oczekiwać na wiadomość `A`. Po jej otrzymaniu wyświetli komunikat w Serial Monitorze i odeśle odpowiedź do aplikacji. <br>
+(plik readDataExample.ino)
 ```cpp
 #include <SimpleBleSerial.h>
 
