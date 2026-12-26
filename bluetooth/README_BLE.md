@@ -9,7 +9,7 @@ W tej części nauczymy się obsługiwać **Bluetooth Low Energy (BLE)** na mikr
 
 ## Wszystkie przykłady kodu przedstawione w tym poradniku znajdziesz w folderze examples/ [(kliknij tutaj aby przekierować)](examples/) tego repozytorium.
 
-## Jeśli nie znajdziesz SimpleBleSerial w Arduino IDE pobierz plik ZIP w folderze download/ tego repozytorium. Następnie w IDE wybierz Sketch -> Include library -> Add .ZIP library -> wybierz plik SimpleBleSerial-2.0.0.zip
+## Jeśli nie znajdziesz SimpleBleSerial w Arduino IDE pobierz plik ZIP w folderze download/ [(kliknij tutaj aby przekierować)](download/) tego repozytorium. Następnie w IDE wybierz Sketch -> Include library -> Add .ZIP library -> wybierz plik SimpleBleSerial-2.0.0.zip
 
 ---
 
@@ -19,7 +19,7 @@ Przed rozpoczęciem przygotuj:
 
 - **ESP32** – mikrokontroler obsługujący Bluetooth Low Energy.
 - **SimpleBleSerial 2.x.x** – moja biblioteka dostępna w Arduino Library Registry. Jej składnia jest inspirowana bibliotekami szeregowymi, takimi jak `SoftwareSerial`.
-- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE. Pobierz ją (app-debug.apk) z sekcji Releases tego repozytorium.
+- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE. Pobierz ją (app-debug.apk) z sekcji Releases tego repozytorium. [kliknij tutaj aby pobrać](https://github.com/OneDevelopmentPL/ESP_Robo/releases)
 
 > **Uwaga:** nie wszystkie układy z rodziny ESP32 obsługują BLE. Przykładowo ESP32-S2 nie posiada Bluetooth.
 
