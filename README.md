@@ -52,8 +52,8 @@ Możemy przekazać do nich własne funkcje, które zostaną automatycznie wywoł
 
 ## 4. Pierwszy program
 
-Poniższy przykład uruchamia urządzenie BLE o nazwie `MojeUrzadzenie` i informuje przez Serial Monitor o połączeniu lub rozłączeniu klienta.
-
+Poniższy przykład uruchamia urządzenie BLE o nazwie `MojeUrzadzenie` i informuje przez Serial Monitor o połączeniu lub rozłączeniu klienta. <br>
+(plik showDeviceExample.ino)
 ```cpp
 #include <SimpleBleSerial.h>
 
