@@ -75,7 +75,7 @@ void setup() {
     bt.onConnect(poPodlaczeniu);
     bt.onDisconnect(poRozlaczeniu);
 
-    // Uruchomienie BLE i rozpoczęcie reklamowania urządzenia
+    // Uruchomienie BLE i rozpoczęcie reklamowania urządzenia pod nazwą "MojeUrzadzenie"
     bt.begin("MojeUrzadzenie");
 }
 
