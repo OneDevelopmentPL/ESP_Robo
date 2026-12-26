@@ -47,11 +47,10 @@ Jeśli port nie pojawia się na liście, sprawdź przewód USB. Niektóre przewo
 
 Kiedy płytka jest już skonfigurowana:
 
-1. Otwórz wybrany przykład z folderu `examples/`.
-2. Upewnij się, że wybrana jest odpowiednia płytka i port.
-3. Kliknij przycisk **Upload** (strzałka w prawo).
-4. Poczekaj na skompilowanie i przesłanie programu.
-
+1. Upewnij się, że wybrana jest odpowiednia płytka i port.
+2. Kliknij przycisk **Upload** (strzałka w prawo).
+3. Poczekaj na skompilowanie i przesłanie programu.
+<br>!!! WAŻNE !!!
 Jeśli podczas wgrywania pojawi się komunikat `Connecting...`, a połączenie nie zostanie nawiązane, spróbuj przytrzymać przycisk **BOOT** na płytce do momentu rozpoczęcia przesyłania.
 
 Po pojawieniu się komunikatu `Done uploading` program jest już wgrany na ESP32.
