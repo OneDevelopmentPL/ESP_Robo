@@ -8,7 +8,7 @@ Witaj w repozytorium ESP Robo! Po przejściu przez każde README nauczysz się o
 # Czego dziś się uczymy?
 
 - Bluetooth Low Energy (BLE) – [kliknij tutaj](bluetooth/README_BLE.md)
-- Wi-Fi – [kliknij tutaj](wifi/README_WiFi.md)
+- Wi-Fi – [kliknij tutaj](wifi/README_WIFI.md)
 
 ---
 
