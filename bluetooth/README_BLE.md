@@ -2,6 +2,8 @@
 
 [← Wróć do głównego README](README.md) · [Poradnik WiFi](README_WIFI.md)
 
+Tutorial, jak wgrać kod, znajdziesz [tutaj](/JAK_WGRAC_KOD.md).
+
 W tym poradniku uruchomimy ESP32 jako urządzenie BLE, połączymy je z aplikacją
 i wymienimy krótkie komendy. BLE pozwala przesyłać dane bez łączenia telefonu
 z siecią WiFi ESP32.
@@ -38,7 +40,7 @@ void onDisconnected() {
 }
 
 void setup() {
-    Serial.begin(115200);
+    Serial.begin(9600);
 
     bt.onConnect(onConnected);
     bt.onDisconnect(onDisconnected);
@@ -48,8 +50,8 @@ void setup() {
 void loop() {
 }
 ```
-TUTORIAL JAK WGRAĆ ZNAJDZIESZ [TUTAJ](/JAK_WGRAC_KOD.md)
-Wgraj szkic i otwórz Serial Monitor z prędkością `115200`. W ESP Robo wybierz
+
+Wgraj szkic i otwórz Serial Monitor z prędkością `9600`. W ESP Robo wybierz
 **Bluetooth**, rozpocznij skanowanie i połącz się z `ESP-Robo`. Gdy w monitorze
 pojawi się komunikat o połączeniu, ESP32 jest gotowe na dane.
 
@@ -77,7 +79,7 @@ void onDisconnected() {
 }
 
 void setup() {
-    Serial.begin(115200);
+    Serial.begin(9600);
 
     bt.onConnect(onConnected);
     bt.onDisconnect(onDisconnected);
