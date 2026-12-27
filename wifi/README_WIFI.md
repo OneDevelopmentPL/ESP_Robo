@@ -1,149 +1,150 @@
-[<- WRÓĆ DO GŁÓWNEGO README](/README.md)
-# ESP Robo 🤖
+# ESP Robo przez WiFi
 
-Repozytorium poświęcone robotowi, realizowanemu podczas drugiego półrocza zajęć Robocode. W tej części nauczymy się obsługiwać WiFi.
+[← Wróć do głównego README](README.md) · [Poradnik BLE](README_BLE.md)
 
----
-# 📦 Czego potrzebujemy?
+W tym poradniku uruchomimy punkt dostępowy na ESP32, połączymy z nim telefon
+i wyślemy pierwsze komendy do robota. Pokażemy też, jak odesłać odpowiedź z
+ESP32 do aplikacji.
 
-Przed rozpoczęciem przygotuj:
+## Co będzie potrzebne?
 
-- **ESP32** – mikrokontroler obsługujący Bluetooth Low Energy.
-- **SimpleESPWiFi 1.x.x** – moja biblioteka dostępna w Arduino Library Registry. Jej składnia jest inspirowana bibliotekami szeregowymi, takimi jak `SoftwareSerial` czy `SimpleBleSerial` co dużo ułatwia prace.
-- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE/WiFi. Pobierz ją (app-debug.apk) z sekcji Releases tego repozytorium. [kliknij tutaj](https://github.com/OneDevelopmentPL/ESP_Robo/releases)
+- Płytka ESP32 z obsługą WiFi.
+- Biblioteka Arduino **SimpleESPWifi**.
+- Aplikacja **ESP Robo** na Androida — [pobierz ją z Releases](https://github.com/OneDevelopmentPL/ESP_Robo/releases).
+- Arduino IDE lub inne środowisko obsługujące biblioteki Arduino.
 
----
+> Na pierwsze uruchomienie unieś koła robota nad podłoże. Dzięki temu przypadkowa
+> komenda nie wprawi go w ruch.
 
-# Jak wgrać kod? Tutorial znajdziesz [tutaj](/JAK_WGRAC_KOD.md)
+## Zainstaluj bibliotekę
 
----
+W Arduino IDE otwórz **Sketch → Include Library → Manage Libraries…** i wyszukaj
+`SimpleESPWifi`. Jeśli chcesz użyć najnowszego kodu z tego repozytorium, możesz
+zainstalować archiwum [`arduino-lib/SimpleESPWifi.zip`](arduino-lib/SimpleESPWifi.zip)
+przez **Sketch → Include Library → Add .ZIP Library…**.
 
-# 🚀 Jak rozpocząć pracę?
+## Uruchom punkt dostępowy i serwer TCP
 
-## 1. Instalacja biblioteki
-Zainstaluj bibliotekę no chyba nie ma tu nic trudnego, nazwa to SimpleESPWiFi.
+`begin()` tworzy sieć WiFi ESP32 i uruchamia serwer TCP. Domyślny port to `23`;
+możesz podać własny jako trzeci argument.
 
-## 2. Pierwszy kod
 ```cpp
-#include <SimpleESPWiFi.h>
+#include <SimpleESPWifi.h>
 
-SimpleESPWiFi wifi;
+SimpleESPWifi wifi;
+
+const char* AP_SSID = "ESP-Robo";
+const char* AP_PASSWORD = "12345678";  // Hasło do zabezpieczonej sieci: co najmniej 8 znaków
+constexpr uint16_t TCP_PORT = 23;
+
+void setup() {
+    Serial.begin(115200);
+
+    if (!wifi.begin(AP_SSID, AP_PASSWORD, TCP_PORT)) {
+        Serial.println("Nie udało się uruchomić punktu dostępowego i serwera TCP.");
+        return;
+    }
+
+    Serial.print("Połącz telefon z siecią: ");
+    Serial.println(AP_SSID);
+    Serial.print("Adres serwera TCP: ");
+    Serial.print(wifi.getAPIP());
+    Serial.print(':');
+    Serial.println(TCP_PORT);
+}
+
+void loop() {
+}
 ```
-Od tej pory będziemy używać `wifi.` np. `wifi.begin(...)`.
 
-## 3. Jak utworzyć AP (sieć WiFi z ESP32 + uruchomić serwer TCP do komunikacji, który pozwoli nam np. na wysyłanie i odbieranie liter/słów)
+Adres IP i port wpiszesz później w aplikacji. Nie trzeba dodawać opóźnienia
+`delay(2000)` przed odczytem adresu — po udanym `begin()` możesz od razu użyć
+`getAPIP()`.
+
+## Odbierz komendę i odeślij odpowiedź
+
+Aplikacja kończy komendy znakiem nowej linii. `available()` zwraca liczbę
+kompletnych komend czekających w kolejce, a `readText()` pobiera jedną z nich.
+Końcowy `\n` (i ewentualny `\r`) jest usuwany, więc porównuj np. z
+`"FORWARD"`, a nie z `"FORWARD\n"`.
+
 ```cpp
 #include <SimpleESPWifi.h>
 
 SimpleESPWifi wifi;
 
 void setup() {
-  Serial.begin(9600); 
-  wifi.begin("Nazwa", "12345678"); // wifi.begin( NAZWA SIECI, HASLO (min. 8 zankow) )
-  delay(2000); // Dajemy trochę czasu na inicjalizacje
-  Serial.println(wifi.getAPIP()); // otrzymamy wtedy IP, to IP będziemy musieli wprowadzić w aplikacji (jeśli nie wykryje ona sama)
-}
+    Serial.begin(115200);
 
-void loop() {}
-```
+    if (!wifi.begin("ESP-Robo", "12345678")) {
+        Serial.println("Nie udało się uruchomić WiFi/TCP.");
+        return;
+    }
 
-## 4. Jak sprawdzać czy WiFi zostało utworzone pomyslnie
-Czasami WiFi w ESP32 może się zawiesić, nie będziemy o tym wiedzieć i możemy się denerwować "CZEMU NIE POKAZUJE MI TEJ SIECI?!?!?!". Funkcja wifi.begin zwraca `true`, gdy siec zostanie pomyślnie utworzona, a `false` gdy nie zostanie pomyślnie utworzona. Korzystając z tego faktu możemy bardzo łatwo sprawdzić.
-W funkcji `setup` zamiast samego `wifi.begin()` dodamy if:
-```cpp
-RESZTA KODU BEZ ZMIAN
-
-void setup() {
-  Serial.begin(9600); 
-  if(wifi.begin("Nazwa", "12345678") == true) { // można również usunąć "== true", ale na potrzeby tego tutoriala zostawię
-    Serial.println("Siec została pomyślnie utworzona");
-    delay(2000);
-    Serial.println(wifi.getAPIP());
-  } else {Serial.println("Siec nie została pomyślnie utworzona!");
-}
-
-...
-```
-lub aby skrócić zapis możemy zrobić cos takiego:
-```cpp
-RESZTA KODU BEZ ZMIAN
-
-void setup() {
-  Serial.begin(9600); 
-  if(wifi.begin("Nazwa", "12345678") != true) { // sprawdzamy jeśli siec NIE została utworzona zamiast sprawdzać czy została utworzona
-    Serial.println("Siec nie została pomyślnie utworzona");
-    return; // zatrzymujemy program
-  }
-  // kontynuujemy jeśli została utworzona
-  delay(2000); 
-  Serial.println(wifi.getAPIP());
-}
-
-...
-```
-
-## 4. Jak pobierać i wysyłać stringi
-No dobra, jak umiemy tworzyć siec, pobierać jej adres IP i sprawdzać czy została utworzona. Oto przykład z użyciem funkcji readText(), UWAGA - napisane w komentarzu
-```cpp
-#include <SimpleESPWifi.h>
-
-SimpleESPWifi wifi;
-
-void setup() {
-  Serial.begin(9600);
-  wifi.begin("Nazwa", "12345678");
-  delay(2000);
-  Serial.println(wifi.getAPIP()); // PAMIETAJ O TYM!!! PRZYDA NAM SIĘ POZNIEJ DO APLIKACJI
+    Serial.print("Połącz się z ESP-Robo. Adres TCP: ");
+    Serial.print(wifi.getAPIP());
+    Serial.println(":23");
 }
 
 void loop() {
-  if (wifi.available() > 0) { // ignorujemy puste znaki
-    String received = wifi.readText(); // Odczytujemy tekst, UWAGA - tekst jest odczytywany wraz ze znakiem nowej linii ("\n"), czyli np. tak "F\n"
-    if (received == "FORWARD") {
-      // zrob cos, np jedz do przodu, tutaj możemy zrobić co chcemy
+    if (wifi.available() == 0) {
+        return;
     }
-  }
+
+    const String command = wifi.readText();
+
+    if (command == "FORWARD") {
+        Serial.println("Otrzymano FORWARD");
+
+        if (!SEND_TEXT(wifi, "ACK:FORWARD\n")) {
+            Serial.println("Nie udało się odesłać odpowiedzi TCP.");
+        }
+    } else if (command == "STOP") {
+        Serial.println("Otrzymano STOP");
+        SEND_TEXT(wifi, "ACK:STOP\n");
+    } else {
+        SEND_TEXT(wifi, "ERR:UNKNOWN_COMMAND\n");
+    }
 }
 ```
-**JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!**
-Jak teraz wysłać do aplikacji jakiś tekst... Robimy to z użyciem makra, dlaczego makro nie funkcja? nie wiem, jakoś tak wyszło... (jeśli nie wiesz co to makro to zapytaj się pana, pan napewno wie)
-```cpp
-#include <SimpleESPWifi.h>
 
-SimpleESPWifi wifi; // [1.1]
+Makro `SEND_TEXT(obiektWiFi, tekst)` wysyła tekst przez aktualne połączenie TCP.
+Zwraca `true`, jeśli cały tekst został zapisany, i `false`, gdy klient jest
+rozłączony lub zapis się nie powiedzie. Wysyła dokładnie podany tekst, dlatego
+`"\n"` trzeba dopisać samodzielnie, jeśli chcesz zakończyć odpowiedź nową linią.
 
-void setup() {
-  Serial.begin(9600);
-  wifi.begin("Nazwa", "12345678");
-  delay(2000);
-  Serial.println(wifi.getAPIP());
-}
+`ACK` oznacza „potwierdzenie”. `ACK:FORWARD` to po prostu treść odpowiedzi
+zaproponowana w tym przykładzie — możesz użyć np. `"OK\n"`. Aplikacja nie wymaga
+prefiksu `ACK:`.
 
-void loop() {
-  if (wifi.available() > 0) {
-    String received = wifi.readText();
-    if (received == "FORWARD") {
-      // jesli otrzymane jest FORWARD to w tym przykladzie chcemy np. wyslac tekst "OTRZYMANO"
-      SEND_TEXT(wifi, "OTRZYMANO"); // musimy przekazac makru, ze chcemy wyslac z tego obiektu i taki tekst, jeśli w [1.1] (jest komentarz obok, o ten fragment chodzi) masz np SimpleESPWiFi siec to tu bedziesz musial uzyc SEND_TEXT(siec, "OTRZYMANO") i uzywac siec.
-    }
-  }
-  delay(5); // maly delay aby nie przeciazyc 
-}
-```
-Jeśli jakiejś części nie rozumiesz to się mnie zapytaj lub pana :)
+## Połącz aplikację z ESP32
 
-## 5. JAK POŁĄCZYĆ SIĘ I SPRAWDZIC CZY DZIALA
-1. Wejdź do aplikacji
-2. Wybierz "WiFi"
-3. Kliknij "jeszcze tego nie zrobiłem" jeśli jeszcze nie połączyłeś się z WiFi ESP
-4. Przekieruje wtedy do ustawień WiFi, połącz się z ESP, wpisz hasło, które ustawiłeś
-5. Jeśli się połączyłeś, kliknij strzałkę aby wrócić.
-6. Wybierz "Już to zrobiłem".
-7. Następnie na górze będzie "Połączenie z robotem" TAM:
-8. Wpisz Adres IP (ten który wydrukował Serial po użyciu `Serial.println(wifi.getAPIP());` (jeśli się wypełniło samo to sprawdź czy się zgadzają)
-9. W pole Port TCP wpisz 23 (jeśli się nie wypełniło samo)
-10. Kliknij "Połącz", jeśli po kliknięciu "Połącz" pokaże się błąd to kliknij jeszcze raz "Połącz", to mały błąd aplikacji, ale już trudno.
-11. W zakładce Komendy możesz zmieniać komendy np zamiast F dać FORWARD czy na odwrót lub dodać własne przyciski
-12. W zakładce Steruj masz pilota do sterowania, który po przytrzymaniu wysyła komendę jazdy a po puszczeniu wysyła STOP
-13. W zakładce Tekst masz terminal, możesz wpisywać komendy i zobaczyć również jeśli odbierze jakąś
-14. Jeśli masz jakieś pytania to możesz się mnie zapytać
+1. Wgraj program na ESP32 i otwórz **Serial Monitor**.
+2. W ustawieniach WiFi telefonu połącz się z siecią `ESP-Robo`. Jeśli Android
+   ostrzeże, że sieć nie ma dostępu do Internetu, pozostań z nią połączony.
+3. Otwórz ESP Robo, wybierz **WiFi** i potwierdź, że telefon jest już połączony
+   z siecią ESP.
+4. W ekranie połączenia wpisz adres IP z Serial Monitora oraz port `23`
+   (albo port podany w `begin()`), a następnie wybierz **Połącz**.
+5. W zakładce **Tekst** wyślij `FORWARD`. W konsoli powinno pojawić się
+   `ACK:FORWARD`.
+
+W zakładce **Komendy** możesz zmienić komendy wysyłane przez aplikację. W
+zakładce **Steruj** przytrzymanie kierunku wysyła komendę ruchu, a puszczenie
+przycisku wysyła `STOP`.
+
+## Gdy coś nie działa
+
+- **Nie widać sieci ESP:** sprawdź wynik `wifi.begin()`, SSID i hasło. Hasło
+  zabezpieczonej sieci powinno mieć co najmniej 8 znaków.
+- **Aplikacja nie łączy się:** upewnij się, że telefon nadal jest połączony z
+  WiFi ESP, a adres i port są zgodne z tymi z Serial Monitora.
+- **ESP32 nie rozpoznaje komendy:** sprawdź wielkość liter i zakończenie
+  wiadomości znakiem nowej linii. Komendy domyślne aplikacji to
+  `FORWARD`, `BACKWARD`, `LEFT`, `RIGHT` i `STOP`.
+- **Aplikacja nic nie odbiera:** firmware musi sam wysłać odpowiedź, np.
+  `SEND_TEXT(wifi, "OK\n")`. Samo odebranie komendy przez ESP32 nie generuje
+  odpowiedzi automatycznie.
+
+Serwer TCP z tej biblioteki obsługuje jednego klienta naraz. Wywołanie
+`wifi.begin()` uruchamia serwer TCP; samo `startAP()` go nie uruchamia.
