@@ -3,7 +3,6 @@
 
 Repozytorium poświęcone robotowi, realizowanemu podczas drugiego półrocza zajęć Robocode. W tej części nauczymy się obsługiwać WiFi.
 
-## Wszystkie przykłady kodu przedstawione w tym poradniku znajdziesz w folderze examples/ [(kliknij tutaj aby przekierować)](examples/) tego repozytorium.
 ---
 # 📦 Czego potrzebujemy?
 
