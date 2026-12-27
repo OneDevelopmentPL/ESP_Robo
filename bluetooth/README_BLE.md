@@ -99,9 +99,10 @@ void loop() {
 1. Wgraj program na ESP32.
 2. Otwórz Serial Monitor z prędkością 9600 baud.
 3. Uruchom aplikację ESP Robo na Androidzie.
-4. Wyszukaj urządzenie `MojeUrzadzenie`.
-5. Połącz się z nim.
-6. Sprawdź, czy w Serial Monitorze pojawił się komunikat `Podlaczono!`.
+4. Wybierz BLE na ekranie.
+5. Wyszukaj urządzenie `MojeUrzadzenie`.
+6. Połącz się z nim.
+7. Sprawdź, czy w Serial Monitorze pojawił się komunikat `Podlaczono!`.
 
 Po rozłączeniu powinien pojawić się komunikat `Rozlaczono!`.
 
