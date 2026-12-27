@@ -48,7 +48,7 @@ void setup() {
 void loop() {
 }
 ```
-
+TUTORIAL JAK WGRAĆ ZNAJDZIESZ [TUTAJ](/JAK_WGRAC_KOD.md)
 Wgraj szkic i otwórz Serial Monitor z prędkością `115200`. W ESP Robo wybierz
 **Bluetooth**, rozpocznij skanowanie i połącz się z `ESP-Robo`. Gdy w monitorze
 pojawi się komunikat o połączeniu, ESP32 jest gotowe na dane.
