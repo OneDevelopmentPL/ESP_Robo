@@ -1,273 +1,138 @@
-[<- WRÓĆ DO GŁÓWNEGO README](/README.md)
-# ESP Robo 🤖
+# ESP Robo przez Bluetooth LE
 
-Repozytorium poświęcone projektowi ESP Robo, realizowanemu podczas drugiego półrocza zajęć Robocode.
+[← Wróć do głównego README](README.md) · [Poradnik WiFi](README_WIFI.md)
 
-W tej części nauczymy się obsługiwać **Bluetooth Low Energy (BLE)** na mikrokontrolerach ESP32. Wykorzystamy do tego bibliotekę `SimpleBleSerial`, która upraszcza komunikację bezprzewodową.
+Ten poradnik pokazuje podstawową komunikację między ESP32 a aplikacją ESP Robo
+przez Bluetooth Low Energy (BLE): od uruchomienia urządzenia, przez odbieranie
+komend, aż po wysyłanie odpowiedzi.
 
----
+## Co będzie potrzebne?
 
-## Wszystkie przykłady kodu przedstawione w tym poradniku znajdziesz w folderze examples/ [(kliknij tutaj aby przekierować)](examples/) tego repozytorium.
+- Płytka ESP32 obsługująca BLE. Nie każdy model to potrafi — na przykład
+  ESP32-S2 nie ma Bluetooth.
+- Biblioteka Arduino **SimpleBleSerial**.
+- Aplikacja **ESP Robo** na Androida — [pobierz ją z Releases](https://github.com/OneDevelopmentPL/ESP_Robo/releases).
+- Arduino IDE lub inne środowisko obsługujące biblioteki Arduino.
 
-## Jeśli nie znajdziesz SimpleBleSerial w Arduino IDE pobierz plik ZIP w folderze download/ [(kliknij tutaj aby przekierować)](download/) tego repozytorium. Następnie w IDE wybierz Sketch -> Include library -> Add .ZIP library -> wybierz plik SimpleBleSerial-2.0.1.zip
+BLE to nie to samo co Bluetooth Classic. W tym projekcie używamy BLE.
 
----
+> Na pierwsze uruchomienie unieś koła robota nad podłoże, jeśli program ma
+> sterować silnikami.
 
-# 📦 Czego potrzebujemy?
+## Zainstaluj bibliotekę
 
-Przed rozpoczęciem przygotuj:
+W Arduino IDE otwórz **Sketch → Include Library → Manage Libraries…** i wyszukaj
+`SimpleBleSerial`. Możesz też skopiować folder
+[`arduino-lib/SimpleBleSerial`](arduino-lib/SimpleBleSerial) do katalogu
+bibliotek Arduino, zwykle `Documents/Arduino/libraries`, a potem ponownie
+uruchomić IDE.
 
-- **ESP32** – mikrokontroler obsługujący Bluetooth Low Energy.
-- **SimpleBleSerial 2.x.x** – moja biblioteka dostępna w Arduino Library Registry. Jej składnia jest inspirowana bibliotekami szeregowymi, takimi jak `SoftwareSerial`.
-- **Aplikacja ESP Robo na Androida** – umożliwia komunikację z ESP32 przez BLE. Pobierz ją (app-debug.apk) z sekcji Releases tego repozytorium. [kliknij tutaj](https://github.com/OneDevelopmentPL/ESP_Robo/releases)
+## Uruchom urządzenie BLE
 
-> **Uwaga:** nie wszystkie układy z rodziny ESP32 obsługują BLE. Przykładowo ESP32-S2 nie posiada Bluetooth.
-
-BLE (Bluetooth Low Energy) i Bluetooth Classic to dwa różne standardy. W tym projekcie korzystamy z BLE.
-
----
-
-# Jak wgrać kod? Tutorial znajdziesz [tutaj](/JAK_WGRAC_KOD.md)
----
-
-# 🚀 Jak rozpocząć pracę?
-
-## 1. Instalacja biblioteki
-
-Otwórz Arduino IDE i zainstaluj bibliotekę **SimpleBleSerial** w wersji 2.x.x.
-
-Możesz wyszukać ją w Library Managerze, wpisując `SimpleBleSerial`.
-
-## 2. Utworzenie obiektu
-
-Na początku programu dołączamy bibliotekę i tworzymy jej obiekt:
+Biblioteka rozpocznie reklamowanie urządzenia pod nazwą przekazaną do `begin()`.
+Callbacki pozwolą zobaczyć w Serial Monitorze, kiedy telefon się połączy lub
+rozłączy.
 
 ```cpp
 #include <SimpleBleSerial.h>
 
 SimpleBleSerial bt;
-```
 
-Od tej pory możemy korzystać z funkcji biblioteki, wywołując je przez obiekt `bt`, np. `bt.begin()` lub `bt.sendText()`.
-
-## 3. Obsługa połączenia i rozłączenia
-
-Biblioteka udostępnia dwie funkcje pozwalające reagować na zdarzenia połączenia:
-
-- `onConnect()` – wywołuje przekazaną funkcję po połączeniu klienta BLE.
-- `onDisconnect()` – wywołuje przekazaną funkcję po rozłączeniu klienta BLE.
-
-Możemy przekazać do nich własne funkcje, które zostaną automatycznie wywołane w odpowiednim momencie.
-
-## 4. Pierwszy program
-
-Poniższy przykład uruchamia urządzenie BLE o nazwie `MojeUrzadzenie` i informuje przez Serial Monitor o połączeniu lub rozłączeniu klienta. <br>
-(plik showDeviceExample.ino)
-```cpp
-#include <SimpleBleSerial.h>
-
-SimpleBleSerial bt;
-
-// Funkcja wywoływana po połączeniu klienta BLE
-void poPodlaczeniu() {
-    Serial.println("Podlaczono!");
+void onConnected() {
+    Serial.println("Telefon połączony");
 }
 
-// Funkcja wywoływana po rozłączeniu klienta BLE
-void poRozlaczeniu() {
-    Serial.println("Rozlaczono!");
+void onDisconnected() {
+    Serial.println("Telefon rozłączony");
 }
 
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(115200);
 
-    // Rejestracja callbacków
-    bt.onConnect(poPodlaczeniu);
-    bt.onDisconnect(poRozlaczeniu);
+    bt.onConnect(onConnected);
+    bt.onDisconnect(onDisconnected);
+    bt.begin("ESP-Robo");
 
-    // Uruchomienie BLE i rozpoczęcie reklamowania urządzenia pod nazwą "MojeUrzadzenie"
-    bt.begin("MojeUrzadzenie");
+    Serial.println("Urządzenie BLE jest gotowe.");
 }
 
 void loop() {
-    // Na razie nie musimy tutaj nic robić
 }
 ```
 
-## 5. Uruchomienie i testowanie
+Wgraj program, włącz Bluetooth w telefonie, otwórz ESP Robo i wybierz **Bluetooth**.
+Rozpocznij skanowanie, wybierz `ESP-Robo` z listy i połącz się z urządzeniem.
 
-1. Wgraj program na ESP32.
-2. Otwórz Serial Monitor z prędkością 9600 baud.
-3. Uruchom aplikację ESP Robo na Androidzie.
-4. Wybierz BLE na ekranie.
-5. Wyszukaj urządzenie `MojeUrzadzenie`.
-6. Połącz się z nim.
-7. Sprawdź, czy w Serial Monitorze pojawił się komunikat `Podlaczono!`.
+## Odbieraj komendy i wysyłaj odpowiedź
 
-Po rozłączeniu powinien pojawić się komunikat `Rozlaczono!`.
+`available()` zwraca liczbę bajtów czekających w buforze. `readText()` zwraca
+całą aktualnie zbuforowaną treść i czyści bufor. Poniższy przykład obsługuje
+krótkie komendy `FORWARD` i `STOP`, a następnie odsyła odpowiedź do aplikacji.
 
----
-
-# 📡 Odbieranie i wysyłanie danych przez BLE
-
-Po uruchomieniu komunikacji BLE możemy przejść do przesyłania danych pomiędzy ESP32 a aplikacją ESP Robo.
-
-Biblioteka `SimpleBleSerial` udostępnia trzy podstawowe funkcje:
-
-- `available()` – sprawdza liczbę dostępnych bajtów.
-- `readText()` – odczytuje odebrany tekst.
-- `sendText()` – wysyła tekst do podłączonego klienta BLE.
-
-## 6. Sprawdzanie dostępnych danych – available()
-
-Zanim odczytamy dane, warto sprawdzić, czy w buforze znajdują się jakieś bajty.
-
-Służy do tego:
-
-```cpp
-bt.available()
-```
-
-Funkcja zwraca liczbę dostępnych bajtów.
-
-Przykład:
-
-```cpp
-if (bt.available() > 0) {
-    // W buforze znajdują się dane.
-}
-```
-
-Jeżeli wynik jest większy od `0`, możemy przejść do odczytywania danych.
-
-## 7. Odczytywanie tekstu – readText()
-
-Do odczytywania wiadomości tekstowych służy:
-
-```cpp
-const String received = bt.readText();
-```
-
-Wynik zapisujemy w zmiennej typu `String`.
-
-Przykład:
-
-```cpp
-if (bt.available() > 0) {
-    const String received = bt.readText();
-
-    Serial.println(received);
-}
-```
-
-W ten sposób możemy wyświetlać wiadomości odebrane z aplikacji ESP Robo w Serial Monitorze.
-
-**Dlaczego używamy `const String`?**
-
-- `String` przechowuje odebrany tekst.
-- `const` zabezpiecza zmienną przed przypadkową zmianą wartości.
-
-W tym przypadku nie zamierzamy modyfikować odebranej wiadomości, dlatego `const` jest dobrym wyborem.
-
-## 8. Wysyłanie tekstu – sendText()
-
-Możemy również wysyłać wiadomości z ESP32 do aplikacji.
-
-Służy do tego:
-
-```cpp
-bt.sendText("Wiadomosc");
-```
-
-Możemy wysłać zarówno tekst wpisany bezpośrednio w funkcji, jak i zawartość zmiennej:
-
-```cpp
-const String message = "Witaj z ESP32!";
-
-bt.sendText(message);
-```
-
-Wiadomość zostanie przesłana do podłączonego klienta BLE. Aby ją odebrać, aplikacja musi mieć włączone powiadomienia (notifications) charakterystyki TX.
-
----
-
-## 9. Przykładowy program – odbieranie i odpowiadanie
-
-Połączymy teraz wszystkie trzy funkcje w jednym programie.
-
-ESP32 będzie oczekiwać na wiadomość `A`. Po jej otrzymaniu wyświetli komunikat w Serial Monitorze i odeśle odpowiedź do aplikacji. <br>
-(plik readDataExample.ino)
 ```cpp
 #include <SimpleBleSerial.h>
 
 SimpleBleSerial bt;
 
 void setup() {
-    Serial.begin(9600);
-
-    bt.begin("MojeUrzadzenie");
+    Serial.begin(115200);
+    bt.begin("ESP-Robo");
 }
 
 void loop() {
-    // Sprawdzamy, czy dostępne są dane
-    if (bt.available() > 0) {
-
-        // Odczytujemy wiadomość
-        const String received = bt.readText();
-
-        // Sprawdzamy odebraną komendę
-        if (received == "A") {
-            Serial.println("Otrzymano A. Robie to...");
-
-            // Wysyłamy odpowiedź do aplikacji
-            bt.sendText("Otrzymano A!");
-        }
+    if (bt.available() == 0) {
+        return;
     }
 
-    delay(2);
+    String command = bt.readText();
+    command.trim();
+
+    if (command == "FORWARD") {
+        Serial.println("Otrzymano FORWARD");
+
+        if (bt.isConnected()) {
+            bt.sendText("ACK:FORWARD\n");
+        }
+    } else if (command == "STOP") {
+        Serial.println("Otrzymano STOP");
+
+        if (bt.isConnected()) {
+            bt.sendText("ACK:STOP\n");
+        }
+    }
 }
 ```
 
-### Jak działa ten program?
+`ACK` to zwykły tekst oznaczający potwierdzenie — możesz zastąpić go np.
+`"OK\n"`. Aplikacja wyświetli odpowiedź w konsoli tekstowej. W BLE dane trafiają
+do aplikacji przez powiadomienia (notifications) charakterystyki TX; przy
+połączeniu aplikacja konfiguruje odbiór automatycznie. Jeśli urządzenie używa
+własnego profilu GATT, kanały zapisu i odbioru można wybrać w zakładce **Tekst**.
 
-1. ESP32 uruchamia komunikację BLE.
-2. Program sprawdza, czy pojawiły się nowe dane.
-3. Jeśli dane są dostępne, odczytuje tekst.
-4. Sprawdza, czy odebrana wiadomość to `A`.
-5. Jeśli tak, wypisuje komunikat w Serial Monitorze.
-6. Wysyła odpowiedź `Otrzymano A!` do aplikacji.
+## Co warto wiedzieć o danych BLE?
 
----
+BLE przesyła bajty, a nie gotowe wiadomości. `available()` liczy bajty, nie
+wiadomości, a dłuższy tekst może dotrzeć w kilku fragmentach. Podobnie kilka
+krótkich zapisów może być dostępnych razem. Powyższy przykład jest przeznaczony
+do krótkich komend; przy bardziej rozbudowanej komunikacji ustal format ramek,
+np. kończ każdą komendę znakiem `\n` i składaj bajty do momentu separatora.
 
-# 📚 Podsumowanie funkcji
+`sendText()` dzieli dłuższy tekst na fragmenty BLE. Jeśli aplikacja wyświetla
+odpowiedź w kilku częściach, to normalne — granice powiadomień nie muszą
+pokrywać się z granicami wiadomości.
 
-| Funkcja | Zastosowanie |
-|---|---|
-| `begin("Nazwa")` | Uruchamia BLE i reklamowanie urządzenia |
-| `onConnect()` | Rejestruje callback połączenia |
-| `onDisconnect()` | Rejestruje callback rozłączenia |
-| `available()` | Sprawdza liczbę dostępnych bajtów |
-| `readText()` | Odczytuje tekst |
-| `sendText()` | Wysyła tekst |
+## Przydatne metody
 
-> **Ważne:** `available()` zwraca liczbę bajtów, a nie liczbę wiadomości. BLE nie gwarantuje, że jedna wiadomość aplikacji zostanie odebrana jako jeden fragment. Przy bardziej rozbudowanej komunikacji warto zastosować własny protokół, np. zakończenie wiadomości znakiem `\n`.
+| Metoda | Do czego służy |
+| --- | --- |
+| `bt.begin("Nazwa")` | Uruchamia BLE i reklamuje urządzenie pod podaną nazwą. |
+| `bt.onConnect(callback)` | Rejestruje funkcję wywoływaną po połączeniu klienta. |
+| `bt.onDisconnect(callback)` | Rejestruje funkcję wywoływaną po rozłączeniu klienta. |
+| `bt.isConnected()` | Sprawdza, czy klient BLE jest połączony. |
+| `bt.available()` | Zwraca liczbę bajtów w buforze odbiorczym. |
+| `bt.readText()` | Zwraca i czyści aktualnie zbuforowany tekst. |
+| `bt.sendText("tekst")` | Wysyła tekst do połączonego klienta. |
+| `bt.clearBuffer()` | Czyści bufor odebranych danych. |
 
----
-
-# 🔜 Co dalej?
-
-Po opanowaniu podstaw przejdziemy do bardziej zaawansowanych możliwości biblioteki:
-
-- Odczytywania pojedynczych bajtów za pomocą `read()`.
-- Podglądania danych przez `peek()`.
-- Czyszczenia bufora.
-- Wysyłania danych liczbowych.
-- Tworzenia własnych komunikatów i protokołów.
-- Wykorzystania BLE do sterowania robotem ESP Robo.
-
-(część dalsza będzie w folderze czescdalsza)
-
-**Powodzenia! 🚀**
-
----
-Licencja MIT, więcej informacji w pliku LICENSE
+Więcej przykładów znajdziesz w folderze
+[`arduino-lib/SimpleBleSerial/examples`](arduino-lib/SimpleBleSerial/examples).
