@@ -46,7 +46,7 @@ void setup() {
 
 void loop() {}
 ```
-
+**JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!** [kliknij tutaj aby przekierować do części jak testować](https://github.com/OneDevelopmentPL/ESP_Robo/blob/main/wifi/README_WIFI.md#5-jak-połączyć-się-i-sprawdzic-czy-dziala)
 ## 4. Jak sprawdzać czy WiFi zostało utworzone pomyslnie
 Czasami WiFi w ESP32 może się zawiesić, nie będziemy o tym wiedzieć i możemy się denerwować "CZEMU NIE POKAZUJE MI TEJ SIECI?!?!?!". Funkcja wifi.begin zwraca `true`, gdy siec zostanie pomyślnie utworzona, a `false` gdy nie zostanie pomyślnie utworzona. Korzystając z tego faktu możemy bardzo łatwo sprawdzić.
 W funkcji `setup` zamiast samego `wifi.begin()` dodamy if:
@@ -81,7 +81,7 @@ void setup() {
 
 ...
 ```
-
+**JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!** [kliknij tutaj aby przekierować do części jak testować](https://github.com/OneDevelopmentPL/ESP_Robo/blob/main/wifi/README_WIFI.md#5-jak-połączyć-się-i-sprawdzic-czy-dziala)
 ## 4. Jak pobierać i wysyłać stringi
 No dobra, jak umiemy tworzyć siec, pobierać jej adres IP i sprawdzać czy została utworzona. Oto przykład z użyciem funkcji readText(), UWAGA - napisane w komentarzu
 ```cpp
@@ -105,7 +105,7 @@ void loop() {
   }
 }
 ```
-**JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!**
+**JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!** [kliknij tutaj aby przekierować do części jak testować](https://github.com/OneDevelopmentPL/ESP_Robo/blob/main/wifi/README_WIFI.md#5-jak-połączyć-się-i-sprawdzic-czy-dziala)<br>
 Jak teraz wysłać do aplikacji jakiś tekst... Robimy to z użyciem makra, dlaczego makro nie funkcja? nie wiem, jakoś tak wyszło... (jeśli nie wiesz co to makro to zapytaj się pana, pan napewno wie)
 ```cpp
 #include <SimpleESPWifi.h>
