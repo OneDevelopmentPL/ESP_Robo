@@ -59,7 +59,11 @@ void setup() {
     Serial.println("Siec została pomyślnie utworzona");
     delay(2000);
     Serial.println(wifi.getAPIP());
-  } else {Serial.println("Siec nie została pomyślnie utworzona!");
+  } 
+  else {
+    Serial.println("Siec nie została pomyślnie utworzona!"); 
+    return;
+  }
 }
 
 ...
