@@ -9,6 +9,7 @@ Witaj w repozytorium ESP Robo! Po przejściu przez każde README nauczysz się o
 
 - Bluetooth Low Energy (BLE) – [kliknij tutaj](bluetooth/README_BLE.md)
 - Wi-Fi – [kliknij tutaj](wifi/README_WIFI.md)
+- Jak zrobić aplikację w Mit App Inventor obsługującą BLE - [kliknij tutaj](ble/mitappinventor/README.md)
 
 ---
 
