@@ -270,4 +270,4 @@ Po opanowaniu podstaw przejdziemy do bardziej zaawansowanych możliwości biblio
 **Powodzenia! 🚀**
 
 ---
-Licencja MIT, więcej informacji w pliku LICENSE
+Licencja MIT, więcej informacji w pliku [LICENSE](/LICENSE)
