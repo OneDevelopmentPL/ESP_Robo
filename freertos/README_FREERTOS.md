@@ -1,6 +1,6 @@
 # FreeRTOS na ESP32 — proste wprowadzenie
 
-[← Wróć do głównego README](README.md)
+[← Wróć do głównego README](/README.md)
 
 FreeRTOS pomaga uruchamiać kilka części programu niezależnie od siebie.
 Możesz na przykład zrobić osobne **zadanie** do migania diodą i osobne do
