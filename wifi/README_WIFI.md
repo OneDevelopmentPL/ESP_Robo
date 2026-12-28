@@ -110,7 +110,7 @@ void loop() {
 }
 ```
 **JEŚLI CHCESZ TESTOWAĆ TO STÓJ!!! Najpierw doczytaj do końca ponieważ to nie jest juz takie proste jak w przypadku BLE!!!** [kliknij tutaj aby przekierować do części jak testować](https://github.com/OneDevelopmentPL/ESP_Robo/blob/main/wifi/README_WIFI.md#5-jak-połączyć-się-i-sprawdzic-czy-dziala)<br>
-Jak teraz wysłać do aplikacji jakiś tekst... Robimy to z użyciem makra, dlaczego makro nie funkcja? nie wiem, jakoś tak wyszło... (jeśli nie wiesz co to makro to zapytaj się pana, pan napewno wie)
+Jak teraz wysłać do aplikacji jakiś tekst... Robimy to z użyciem makra, dlaczego makro nie funkcja? nie wiem, jakoś tak wyszło... <br>(makro w C++ to fragment kodu zdefiniowany za pomocą dyrektywy #define, który przed właściwą kompilacją jest automatycznie wklejany przez preprocesor w każde miejsce w programie, gdzie użyto jego nazwy)
 ```cpp
 #include <SimpleESPWifi.h>
 
@@ -128,13 +128,13 @@ void loop() {
     String received = wifi.readText();
     if (received == "FORWARD") {
       // jesli otrzymane jest FORWARD to w tym przykladzie chcemy np. wyslac tekst "OTRZYMANO"
-      SEND_TEXT(wifi, "OTRZYMANO"); // musimy przekazac makru, ze chcemy wyslac z tego obiektu i taki tekst, jeśli w [1.1] (jest komentarz obok, o ten fragment chodzi) masz np SimpleESPWiFi siec to tu bedziesz musial uzyc SEND_TEXT(siec, "OTRZYMANO") i uzywac siec.
+      SEND_TEXT(wifi, "OTRZYMANO"); // musimy przekazac makru, ze chcemy wyslac z tego obiektu i taki tekst, jeśli w [1.1] (jest komentarz obok, o ten fragment chodzi) masz np SimpleESPWiFi siec; to tu bedziesz musial uzyc SEND_TEXT(siec, "OTRZYMANO"); i uzywac siec.
     }
   }
   delay(5); // maly delay aby nie przeciazyc 
 }
 ```
-Jeśli jakiejś części nie rozumiesz to się mnie zapytaj lub pana :)
+Jeśli jakiejś części nie rozumiesz to się mnie zapytaj :)
 
 ## 5. JAK POŁĄCZYĆ SIĘ I SPRAWDZIC CZY DZIALA
 1. Wejdź do aplikacji pobranej wcześniej z Releases
@@ -146,8 +146,10 @@ Jeśli jakiejś części nie rozumiesz to się mnie zapytaj lub pana :)
 7. Następnie na górze będzie "Połączenie z robotem" TAM:
 8. Wpisz Adres IP (ten który wydrukował Serial po użyciu `Serial.println(wifi.getAPIP());` (jeśli się wypełniło samo to sprawdź czy się zgadzają)
 9. W pole Port TCP wpisz 23 (jeśli się nie wypełniło samo)
-10. Kliknij "Połącz", jeśli po kliknięciu "Połącz" pokaże się błąd to kliknij jeszcze raz "Połącz", to mały błąd aplikacji, ale już trudno.
+10. Kliknij "Połącz", jeśli pojawi się błąd to kliknij ten przycisk jeszcze raz, to mały błąd aplikacji, ale już trudno.
 11. W zakładce Komendy możesz zmieniać komendy np zamiast F dać FORWARD czy na odwrót lub dodać własne przyciski
 12. W zakładce Steruj masz pilota do sterowania, który po przytrzymaniu wysyła komendę jazdy a po puszczeniu wysyła STOP
 13. W zakładce Tekst masz terminal, możesz wpisywać komendy i zobaczyć również jeśli odbierze jakąś
 14. Jeśli masz jakieś pytania to możesz się mnie zapytać
+
+W NASTĘPNEJ CZĘŚCI POSTAWIMY WŁASNY SERWER HTML!!!
