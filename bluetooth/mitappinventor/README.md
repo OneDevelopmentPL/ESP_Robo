@@ -26,7 +26,7 @@ w ESP32. `SimpleBleSerial` ma już gotowe UUID:
 
 Na początek użyj tych wartości bez zmian.
 
-### Jeśli chcesz własne UUID
+### Jeśli chcesz własne UUID (zalecane jest użycie tych podanych wyżej)
 
 Na [uuidgenerator.net](https://www.uuidgenerator.net/) wygeneruj trzy różne
 UUID Version 4: dla usługi, RX i TX. W programie ESP32 ustaw je przed
