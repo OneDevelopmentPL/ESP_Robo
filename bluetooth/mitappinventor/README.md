@@ -9,10 +9,13 @@ i pokaże odpowiedź.
 
 1. Otwórz projekt w [MIT App Inventor](https://ai2.appinventor.mit.edu/).
 2. W **Designer** otwórz **Extensions** i wybierz **Import extension**.
-3. Wklej link do rozszerzenia BluetoothLE (.aix)(ten link: https://iot.appinventor.mit.edu/assets/resources/edu.mit.appinventor.ble-20240822.aix) i zaimportuj je.
+3. Wklej link do rozszerzenia BluetoothLE .aix (link podany niżej) i zaimportuj je.
 4. Przeciągnij komponent **BluetoothLE** na ekran. Pojawi się pod podglądem
    aplikacji — to normalne, jest niewidoczny.
+```cpp
+https://iot.appinventor.mit.edu/assets/resources/edu.mit.appinventor.ble-20240822.aix
 
+```
 ## 2. Użyj UUID biblioteki
 
 UUID to identyfikatory, które pozwalają aplikacji znaleźć odpowiednie kanały
