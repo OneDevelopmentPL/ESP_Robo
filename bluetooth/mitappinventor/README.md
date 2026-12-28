@@ -136,6 +136,7 @@ SimpleBleSerial bt;
 
 void setup() {
   Serial.begin(9600);
+  // jeśli używasz własnych UUID to pamiętaj o bt.setUUID przed bt.begin
   bt.begin("ESP-Robo");
 }
 
@@ -152,12 +153,10 @@ void loop() {
 }
 ```
 
-Jeśli używasz własnych UUID, dodaj `bt.setUUID(...)` przed `bt.begin(...)`.
-
 ## 8. Przetestuj aplikację
 
 1. Wgraj program na ESP32.
-2. Uruchom aplikację na telefonie i zezwól jej na dostęp do urządzeń w pobliżu.
+2. Uruchom aplikację na telefonie i zezwól jej na dostęp do urządzeń w pobliżu i lokalizacje
 3. Kliknij przycisk połączenia.
 4. Wpisz `F` i kliknij przycisk wysyłania.
 5. Aplikacja powinna wyświetlić `OK`.
