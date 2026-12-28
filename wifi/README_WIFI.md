@@ -133,7 +133,7 @@ void loop() {
 Jeśli jakiejś części nie rozumiesz to się mnie zapytaj lub pana :)
 
 ## 5. JAK POŁĄCZYĆ SIĘ I SPRAWDZIC CZY DZIALA
-1. Wejdź do aplikacji
+1. Wejdź do aplikacji pobranej wcześniej z Releases
 2. Wybierz "WiFi"
 3. Kliknij "jeszcze tego nie zrobiłem" jeśli jeszcze nie połączyłeś się z WiFi ESP
 4. Przekieruje wtedy do ustawień WiFi, połącz się z ESP, wpisz hasło, które ustawiłeś
