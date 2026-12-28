@@ -1,6 +1,6 @@
 # Aplikacja BLE w MIT App Inventor
 
-[← Wróć do głównego README](README.md) · [Poradnik BLE dla Arduino](README_BLE.md)
+[← Wróć do głównego README](/README.md) · [Poradnik BLE dla Arduino](../README_BLE.md)
 
 W tym poradniku zrobisz aplikację, która połączy się z ESP32, wyśle komendę
 i pokaże odpowiedź.
@@ -48,52 +48,74 @@ W **Designer** dodaj:
 - pole tekstowe `TextBoxKomenda`;
 - przycisk `ButtonWyslij`;
 - etykietę `LabelStatus`;
-- komponent `BluetoothLE`.
+- komponent `BluetoothLE1`.
 
-W ustawieniach `BluetoothLE` ustaw `NullTerminateStrings` na `false`.
+Kliknij każdy element i sprawdź jego nazwę w polu **Name**. Jeśli komponent
+BluetoothLE ma inną nazwę niż `BluetoothLE1`, użyj swojej nazwy w klockach.
+
+W ustawieniach `BluetoothLE1` ustaw `NullTerminateStrings` na `false`.
 Dzięki temu do ESP32 trafi sama komenda, bez dodatkowego znaku.
 
 ## 4. Połącz się z ESP32
 
-W zakładce **Blocks** ustaw bloki:
+W zakładce **Blocks** połącz klocki tak:
 
-1. Po kliknięciu `ButtonPolacz` wywołaj:
+```text
+when ButtonPolacz.Click
+    call BluetoothLE1.ConnectMatchingName
+        name: "ESP-Robo"
 
-   ```text
-   BluetoothLE.ConnectWithName("ESP-Robo")
-   ```
+when BluetoothLE1.Connected
+    set LabelStatus.Text to "Połączono"
+    call BluetoothLE1.RegisterForStrings
+        serviceUuid: "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
+        characteristicUuid: "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
+        utf16: false
 
-2. Gdy pojawi się zdarzenie `BluetoothLE.Connected`, ustaw status na
-   „Połączono” i wywołaj:
+when BluetoothLE1.ConnectionFailed(reason)
+    set LabelStatus.Text to "Nie udało się połączyć"
 
-   ```text
-   BluetoothLE.RegisterForStrings(UUID_USLUGI, UUID_TX, false)
-   ```
-
-   Wstaw UUID usługi i TX z tabeli. Ostatnie `false` zostaw bez zmian.
-
-Dodaj też zdarzenia `ConnectionFailed` i `Disconnected`. Dzięki nim możesz
-wyświetlić informację, gdy połączenie się nie uda lub zostanie przerwane.
+when BluetoothLE1.Disconnected
+    set LabelStatus.Text to "Rozłączono"
+```
 
 Nazwa `ESP-Robo` musi być taka sama jak nazwa podana w
 `bt.begin("ESP-Robo")` w programie ESP32.
 
 ## 5. Wyślij tekst do ESP32
 
-W zdarzeniu kliknięcia `ButtonWyslij` użyj bloku `WriteStrings`:
+Ułóż klocki wysyłania tak:
 
-- UUID usługi: UUID usługi z tabeli;
-- UUID kanału: UUID RX z tabeli;
-- UTF-16: `false`;
-- tekst: `TextBoxKomenda.Text` jako **jedyny element listy**.
+```text
+when ButtonWyslij.Click
+    call BluetoothLE1.WriteStrings
+        serviceUuid: "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
+        characteristicUuid: "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
+        utf16: false
+        values: make a list
+            TextBoxKomenda.Text
+```
+
+UUID wstaw jako klocki tekstowe. Jeśli używasz własnych UUID, wpisz je zamiast
+tych z przykładu. W liście umieść `TextBoxKomenda.Text` jako jedyny element.
 
 Wpisz w polu tekstowym `F`. Po kliknięciu przycisku aplikacja wyśle tę literę
 do ESP32.
 
 ## 6. Odbierz odpowiedź
 
-Dodaj zdarzenie `BluetoothLE.StringsReceived`. Ustaw w nim tekst etykiety
-`LabelStatus` na pierwszy element listy `stringValues`.
+Ułóż klocki tak:
+
+```text
+when BluetoothLE1.StringsReceived(serviceUuid, characteristicUuid, stringValues)
+    set LabelStatus.Text to
+        select list item
+            list: stringValues
+            index: 1
+```
+
+W klocku `select list item` wybierz listę `stringValues` i ustaw indeks na
+`1`. W App Inventor pierwszy element listy ma indeks `1`.
 
 Żeby odpowiedź była odczytana jako tekst, musi kończyć się znakiem `NUL`.
 W przykładzie poniżej ESP32 odpowiada `OK` i dodaje ten znak:
