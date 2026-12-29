@@ -24,7 +24,7 @@ Zatwierdź zmiany przyciskiem **OK**.
 1. Otwórz **Tools → Board → Boards Manager**.
 2. Wyszukaj `esp32`.
 3. Znajdź pakiet **esp32 by Espressif Systems**.
-4. Kliknij **Install**.
+4. !!! WYBIERZ WERSJĘ 3.3.7 !!! Następnie kliknij **Install**.
 5. Poczekaj na zakończenie instalacji.
 
 Od teraz Arduino IDE obsługuje płytki ESP32.
@@ -35,7 +35,7 @@ Podłącz ESP32 do komputera za pomocą przewodu USB.
 
 Następnie w Arduino IDE wybierz:
 
-- **Tools → Board** – wybierz `ESP32 Dev Module` (powinno działać, jeśli nie - zapytaj się pana).
+- **Tools → Board** – wybierz `ESP32 Dev Module` (powinno działać).
 - **Tools → Port** – wybierz port, do którego podłączone jest ESP32.
 - **Tools → Upload Speed** – ustaw prędkość 115200
 
